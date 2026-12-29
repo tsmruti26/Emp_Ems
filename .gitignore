@@ -6,3 +6,5 @@ code.txt
 *.zip
 .idea/
 *.class
+.vercel
+.env*

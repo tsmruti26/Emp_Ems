@@ -130,3 +130,4 @@ Remove test users:
 ```sql
 DELETE FROM emsdb.users WHERE loginId LIKE 'loadtest%';
 ```
+
