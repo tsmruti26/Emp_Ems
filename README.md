@@ -59,3 +59,16 @@ DELETE FROM emsdb.users WHERE loginId LIKE 'loadtest%';
 - Any logged-in user can see all users' details
 - The user list has no pagination
 - Runs over HTTP, so it is for local use only
+
+## Load test results
+Local run on one machine, 29 December 2026: 100 users, 10 concurrent threads.
+
+| Measure | Result |
+|---|---|
+| Registrations succeeded | 100/100 in 9.6 s |
+| Logins succeeded | 100/100 |
+| Login throughput | 9.2 per second |
+| Median login and dashboard time | 0.99 s |
+| 95th percentile | 1.73 s |
+
+These are local figures for a small run, not a measure of production capacity.
