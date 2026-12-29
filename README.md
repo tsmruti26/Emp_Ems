@@ -43,3 +43,12 @@ The root page opens registration. After registering, sign in at `/ems/login`. Th
 | `/welcome` | Signed-in user page and registered users list |
 | `/logout` | End the current session |
 
+## One-command run (Linux/macOS)
+
+With MySQL running, the database password configured, and `CATALINA_HOME` pointing to Tomcat 9, build, deploy, and start the app from the project directory with:
+
+```bash
+mvn clean package && cp target/ems.war "$CATALINA_HOME/webapps/" && "$CATALINA_HOME/bin/startup.sh"
+```
+
+Then open [http://localhost:8080/ems/](http://localhost:8080/ems/).
