@@ -27,7 +27,7 @@ public class AppConfig implements WebMvcConfigurer {
             throw new IllegalStateException("Set EMS_DB_USER and EMS_DB_PASSWORD");
         }
         DriverManagerDataSource ds = new DriverManagerDataSource(
-            "jdbc:mysql://localhost:3306/emsdb?createDatabaseIfNotExist=true", user, password);
+            System.getenv().getOrDefault("EMS_DB_URL", "jdbc:mysql://localhost:3306/emsdb?createDatabaseIfNotExist=true"), user, password);
         ds.setDriverClassName("com.mysql.cj.jdbc.Driver");
         return ds;
     }
