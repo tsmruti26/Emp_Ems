@@ -72,3 +72,61 @@ Local run on one machine, 29 December 2026: 100 users, 10 concurrent threads.
 | 95th percentile | 1.73 s |
 
 These are local figures for a small run, not a measure of production capacity.
+
+**Deployed app:** https://emp-i5z1fpkhx-smt-855d.vercel.app/register
+
+## Database connection
+The app reads `EMS_DB_USER`, `EMS_DB_PASSWORD` and optionally `EMS_DB_URL`. Never commit real credentials.
+
+### Local database (MySQL)
+Default URL: `jdbc:mysql://localhost:3306/emsdb?createDatabaseIfNotExist=true`
+
+```powershell
+Get-Service *mysql*
+$mysql = (Get-ChildItem "C:\Program Files\MySQL" -Filter mysql.exe -Recurse | Select-Object -First 1).FullName
+& $mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS emsdb; SHOW DATABASES;"
+
+$env:EMS_DB_USER = "root"
+$env:EMS_DB_PASSWORD = Read-Host "MySQL password"
+```
+
+### Deployed database (TiDB Cloud)
+Get the host and user from **Connect** in TiDB Cloud.
+
+```powershell
+Invoke-WebRequest https://letsencrypt.org/certs/isrgrootx1.pem -OutFile "$env:TEMP\isrgrootx1.pem"
+& $mysql -h YOUR_HOST -P 4000 -u "YOUR_USER" -p --ssl-mode=VERIFY_IDENTITY "--ssl-ca=$env:TEMP\isrgrootx1.pem" -e "CREATE DATABASE IF NOT EXISTS emsdb;"
+
+vercel env add EMS_DB_URL --environment production
+vercel env add EMS_DB_USER --environment production
+vercel env add EMS_DB_PASSWORD --environment production
+vercel --prod
+```
+
+`EMS_DB_URL` format: `jdbc:mysql://YOUR_HOST:4000/emsdb?sslMode=VERIFY_IDENTITY`
+
+## Load testing
+Run against the **local** app only:
+
+```powershell
+python loadtest.py 100
+```
+
+Test on 29 December 2026: local machine, local MySQL, 100 users, 10 concurrent threads.
+
+| Measure | Result |
+|---|---|
+| Registrations succeeded | 100/100 |
+| Registration time | 9.6 s (about 10 per second) |
+| Logins succeeded | 100/100 |
+| Login throughput | 9.2 per second |
+| Median login and dashboard time | 0.99 s |
+| 95th percentile | 1.73 s |
+
+The deployed app has not been load tested.
+
+Remove test users:
+
+```sql
+DELETE FROM emsdb.users WHERE loginId LIKE 'loadtest%';
+```
