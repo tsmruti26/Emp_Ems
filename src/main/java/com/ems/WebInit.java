@@ -9,6 +9,6 @@ public class WebInit extends AbstractAnnotationConfigDispatcherServletInitialize
     protected Class<?>[] getServletConfigClasses() { return new Class<?>[]{AppConfig.class}; }
     protected String[] getServletMappings() { return new String[]{"/"}; }
     protected Filter[] getServletFilters() {
-        return new Filter[]{new CharacterEncodingFilter("UTF-8", true)};
+        return new Filter[]{new CharacterEncodingFilter("UTF-8", true), new SecurityFilter()};
     }
 }

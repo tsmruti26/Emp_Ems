@@ -1,20 +1,18 @@
 <%@ page contentType="text/html;charset=UTF-8" %>
-<!DOCTYPE html><html><head><style>body{font-family:Arial;background:#f3f5f8;margin:30px}.box{background:#fff;padding:24px;max-width:420px;margin:auto;border-radius:8px}input,select,textarea{width:100%;padding:8px;margin:6px 0;box-sizing:border-box}button{padding:10px 20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:8px}.err{color:#b00}</style></head><body>
-<div class="box">
-<h2>Employee Registration</h2>
+<!DOCTYPE html><html lang="en"><head><title>Register | EMS</title><%@ include file="style.jspf" %></head><body>
+<header><strong>Employee Management System</strong></header>
+<main><div class="card"><h1>Employee registration</h1>
 <p class="err">${error}</p>
 <form method="post" action="${pageContext.request.contextPath}/register">
-  <input name="name" placeholder="Name" required>
-  <label>Date of Birth</label><input type="date" name="dob" required>
-  <select name="gender" required>
-    <option value="">Gender</option><option>Female</option><option>Male</option><option>Other</option>
-  </select>
-  <textarea name="address" placeholder="Address" required></textarea>
-  <input name="city" placeholder="City" required>
-  <input name="state" placeholder="State" required>
-  <input name="loginId" placeholder="Login ID" required>
-  <input type="password" name="password" placeholder="Password (min 8)" minlength="8" required>
-  <button>Register</button>
-</form>
-<a href="${pageContext.request.contextPath}/login">Login</a>
-</div></body></html>
+<input type="hidden" name="csrf" value="${sessionScope.csrf}">
+<label>Name <input name="name" maxlength="100" required></label>
+<label>Date of birth <input type="date" name="dob" required></label>
+<label>Gender <select name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+<label>Address <textarea name="address" maxlength="255" required></textarea></label>
+<label>City <input name="city" maxlength="100" required></label>
+<label>State <input name="state" maxlength="100" required></label>
+<label>Login ID <input name="loginId" maxlength="50" required></label>
+<label>Password (at least 8 characters) <input type="password" name="password" minlength="8" maxlength="128" required></label>
+<button>Register</button></form>
+<a href="${pageContext.request.contextPath}/login">Already registered? Log in</a>
+</div></main></body></html>

@@ -21,10 +21,13 @@ public class AppConfig implements WebMvcConfigurer {
 
     @Bean
     public DataSource dataSource() {
+        String user = System.getenv("EMS_DB_USER");
+        String password = System.getenv("EMS_DB_PASSWORD");
+        if (user == null || password == null) {
+            throw new IllegalStateException("Set EMS_DB_USER and EMS_DB_PASSWORD");
+        }
         DriverManagerDataSource ds = new DriverManagerDataSource(
-            "jdbc:mysql://localhost:3306/emsdb?createDatabaseIfNotExist=true",
-            "root",
-            "CHANGE_ME");   // your MySQL password
+            "jdbc:mysql://localhost:3306/emsdb?createDatabaseIfNotExist=true", user, password);
         ds.setDriverClassName("com.mysql.cj.jdbc.Driver");
         return ds;
     }
@@ -36,7 +39,6 @@ public class AppConfig implements WebMvcConfigurer {
         sf.setPackagesToScan("com.ems");
         Properties p = new Properties();
         p.setProperty("hibernate.hbm2ddl.auto", "update");
-        p.setProperty("hibernate.show_sql", "true");
         sf.setHibernateProperties(p);
         return sf;
     }
